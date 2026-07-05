@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription</title>
+
+    <STYLE>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body{
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            background-color: lightblue;
+            font-size: 20px;
+        }
+        form{
+            width: 500px;
+            padding: 20px;
+            background-color: snow;
+            box-shadow: 0px 0px 10px;
+            padding: 30px;
+
+        }
+        form input{
+            width: 100%;
+            padding: 10px;
+            margin: 10px;
+            outline: none;
+            font-weight: bold;
+        }
+        form input:focus{
+            box-shadow: 0 0 10px;
+        }
+        form button{
+            width: 100%;
+            padding: 10px;
+            font-weight: bold;
+            background-color: snow;
+            color: #4285f4;
+            border: 2px solid #4285f4;;
+            margin: 10px;
+        }
+        form button:hover{
+            background-color: #4285f4;
+            color: snow;
+        }
+    </STYLE>
+</head>
+<body>
+    <h1>Inscription</h1>
+    <form action="">
+        <label for="pseudo">Entres ton pseudo</label>
+        <input type="text" name="pseudo" id="pseudo" required>
+
+        <label for="pwd">Entres ton mot de passe</label>
+        <input type="password" name="pwd" id="pwd">
+
+        <button type="submit">Se connecter</button>
+
+    </form>
+
+    <script>
+        sessionStorage.clear();
+        let form = document.querySelector('form');
+let pseudo = document.getElementById('pseudo');
+let pwd = document.getElementById('pwd');
+
+form.onsubmit = (e)=>{
+    e.preventDefault();
+
+    let userpseudo = pseudo.value;
+    let userpwd = pwd.value;
+
+    let userInfos = {
+        userpseudo,
+        userpwd
+    }
+    sessionStorage.setItem('userInfos', JSON.stringify(userInfos));
+
+    form.submit();
+
+    window.location.href = 'home.html';
+}
+    </script>
+</body>
+</html>

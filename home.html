@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        main{
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            background-color: snow;
+            font-size: 25px;
+        }
+        main a{
+            text-decoration: none;
+            display: block;
+            padding: 10px;
+            background-color: #4285f4;
+            color: snow;
+        }
+    </style>
+    
+
+</head>
+<body>
+<!-- Barre de navigation -->
+    <nav class="navbar">
+        
+    </nav>
+
+    <main>
+         <h1>Bienvenu a toi, <span id="welcome"></span></h1>
+
+    <p>Gerez vos produits et categories en toute simplicite</p>
+
+    <a href="index.html">Acedder au Gestionnaire</a>
+    </main>
+</body>
+<script src="header.js"></script>
+<script src="security.js"></script>
+
+<script>
+
+document.getElementById('welcome').textContent = JSON.parse(sessionStorage.getItem('userInfos')).userpseudo;
+
+
+</script>
+</html>
